@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Nébule — granular synth</title>
 <meta name="description" content="Granular cloud synth in the browser: drop one or two samples and play them with XY pads, 5 LFOs, an envelope you drag and an endless shimmer reverb.">
-<meta name="theme-color" content="#121520">
+<meta name="theme-color" content="#e6e9ef">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Nébule">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -297,6 +297,107 @@ html.fs .brand{padding-left:66px;padding-top:4px}
   .kbwrap{grid-area:kb;padding:0 0 max(8px,env(safe-area-inset-bottom))}
   .kb{height:84px;gap:2px}
 }
+
+/* =====================================================================
+   LIGHT NEUMORPHISM THEME
+   Soft light surface; controls are raised (two soft shadows) or pressed in (inset).
+   Accents: teal / turquoise / purple, in OKLCH. No glows.
+   ===================================================================== */
+:root{
+  --mint:oklch(0.60 0.115 182); --teal:oklch(0.64 0.10 200); --sky:oklch(0.66 0.10 215); --azure:oklch(0.55 0.15 300); --indigo:oklch(0.50 0.14 285);
+  --grey:oklch(0.50 0.02 260);
+  --bg:oklch(0.925 0.008 255); --wave:oklch(0.905 0.009 255); --cap:oklch(0.945 0.006 255); --field:oklch(0.91 0.008 255);
+  --panel:var(--bg); --line:oklch(0.86 0.01 255); --edge:oklch(0.86 0.01 255);
+  --txt:oklch(0.30 0.02 265); --dim:oklch(0.55 0.02 262); --ink:oklch(0.30 0.02 265);
+  --hi:oklch(1 0 0 / .85);            /* light-side shadow */
+  --lo:oklch(0.70 0.018 258 / .55);   /* dark-side shadow */
+  --raise:6px 6px 14px var(--lo),-6px -6px 14px var(--hi);
+  --raise-s:3px 3px 7px var(--lo),-3px -3px 7px var(--hi);
+  --press:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi);
+  --press-s:inset 2px 2px 5px var(--lo),inset -2px -2px 5px var(--hi);
+}
+html,body{color:var(--txt)}
+body{background:var(--bg)}
+.brand h1{color:var(--txt)}
+.brand span{color:var(--mint);text-shadow:none}
+
+/* buttons: raised; ON = pressed in with accent text */
+.btn,button{background:var(--bg);color:var(--c);border:none;box-shadow:var(--raise-s);text-shadow:none}
+button:hover{box-shadow:4px 4px 9px var(--lo),-4px -4px 9px var(--hi)}
+button.on{background:var(--bg);color:var(--c);box-shadow:var(--press-s)}
+button.on::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+button.fill{background:var(--c);color:oklch(0.98 0.005 255);box-shadow:var(--raise-s)}
+button:active{box-shadow:var(--press-s)}
+button:disabled{box-shadow:none}
+select{background-color:var(--bg);color:var(--txt);border:none;box-shadow:var(--press-s);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23308f8a'/%3E%3C/svg%3E")}
+select:focus{box-shadow:var(--press-s),0 0 0 1.5px var(--mint)}
+input[type=text],#saveName{background:var(--bg);color:var(--txt);border:none;box-shadow:var(--press-s),0 0 0 1.5px var(--mint)}
+.meter{background:var(--bg);border:none;box-shadow:var(--press-s)}
+.meter i{box-shadow:none;background:linear-gradient(90deg,var(--mint),var(--sky),var(--azure))}
+
+/* sections: raised plates */
+.panel{background:var(--bg);border:none;box-shadow:var(--raise)}
+.panel .ph h3{color:color-mix(in oklch,var(--sc) 70%,var(--dim))}
+
+/* XY pads: pressed-in wells */
+.pad{background:var(--bg);border:none;box-shadow:var(--press)}
+.pad.active{box-shadow:var(--press),0 0 0 1.5px color-mix(in oklch,var(--c) 55%,transparent)}
+.pad .pt{color:var(--c);text-shadow:none}
+.pad .pv{color:var(--txt)}
+@keyframes pflash{0%{box-shadow:var(--press),0 0 0 3px var(--c)}100%{box-shadow:var(--press)}}
+
+/* waveform: one deep pressed-in window */
+.wave{background:var(--wave);border:none;box-shadow:inset 6px 6px 16px var(--lo),inset -6px -6px 16px var(--hi)}
+#hint{color:var(--mint);text-shadow:none}
+.wtop{background:linear-gradient(color-mix(in oklch,var(--wave) 92%,transparent),transparent)}
+.wbot{background:linear-gradient(transparent,color-mix(in oklch,var(--wave) 92%,transparent))}
+.seg{background:var(--bg);border:none;box-shadow:var(--press-s)}
+.seg button{box-shadow:none;background:transparent}
+.seg button.on{background:var(--bg);color:var(--mint);box-shadow:var(--raise-s)}
+.seg button.on::before{display:none}
+.wstat{color:var(--dim)}
+.slot{background:var(--bg);border:none;box-shadow:var(--raise-s)}
+.slot b{text-shadow:none}
+.slot .name{color:var(--txt)}
+
+/* envelope + numbers */
+#envCv{background:var(--bg);box-shadow:var(--press)}
+.num{background:var(--bg);border:none;box-shadow:var(--raise-s)}
+.num .nv{color:var(--txt)}
+.num.active{box-shadow:var(--press-s)}
+
+/* LFO tabs + shapes */
+.ltabs button.live:not(.on)::after{box-shadow:none}
+.lfo .shapes button{color:var(--dim);box-shadow:var(--raise-s)}
+.lfo .shapes button.on{background:var(--bg);color:var(--c);box-shadow:var(--press-s)}
+.lfo .shapes button.on::before{display:none}
+.ltabs button.on::before{display:none}
+
+/* faders: pressed groove, raised cap */
+.fv{color:var(--txt)}
+.ftrack{width:8px;margin-left:-4px;border-radius:4px;background:var(--bg);box-shadow:var(--press-s)}
+.ffill{width:4px;margin-left:-2px;box-shadow:none}
+.fcap{background:linear-gradient(145deg,oklch(0.97 0.005 255),oklch(0.90 0.01 255));border:1px solid oklch(0.88 0.01 255);width:34px;height:18px;margin-left:-17px;margin-bottom:-9px;border-radius:7px;box-shadow:3px 4px 8px var(--lo),-3px -3px 7px var(--hi)}
+.fcap::after{left:9px;right:9px}
+.fl{text-shadow:none}
+.fmods i{border-color:var(--bg)}
+@keyframes fflash{0%{background:var(--c)}100%{background:var(--cap)}}
+
+/* keyboard: raised keys, pressed = sunk with accent */
+.kbwrap{background:none}
+.kb{gap:4px}
+.kb .w{background:var(--bg);border:none;border-radius:0 0 10px 10px;box-shadow:var(--raise-s)}
+.kb .bk{background:oklch(0.36 0.02 265);border:none;box-shadow:2px 3px 6px var(--lo)}
+.kb .lbl{color:var(--dim)}
+.kb .w.down{background:color-mix(in oklch,var(--mint) 22%,var(--bg));box-shadow:var(--press-s)}
+.kb .w.down .lbl{color:var(--mint)}
+.kb .bk.down{background:var(--azure);box-shadow:inset 2px 2px 5px oklch(0 0 0 / .3)}
+
+#toast{background:var(--bg);}
+.octv span,.num .nv,.fv{color:var(--txt)}
+#toast{border:none;color:var(--mint);box-shadow:var(--raise)}
+html.fs .brand{padding-left:66px}
+.brand h1.cycling{text-shadow:none}
 </style>
 </head>
 <body>
@@ -793,7 +894,8 @@ function demoBuffer(){
 /* ================= canvas: wave / cloud ================= */
 const cv = $('#cv'), cx = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, waveImgs = [null, null];
-const SLOTCOL = [rgbTriplet(PALX.sky), rgbTriplet(PALX.azure)];          // A sky, B azure
+const SLOTCOL = [rgbTriplet(PALX.sky), rgbTriplet(PALX.azure)];
+const INKT = rgbTriplet(PALX.txt);                                       // dark ink for grid lines on the light theme          // A sky, B azure
 function rrect(o, x, y, w, h, r){ o.beginPath(); o.moveTo(x + r, y); o.arcTo(x + w, y, x + w, y + h, r); o.arcTo(x + w, y + h, x, y + h, r); o.arcTo(x, y + h, x, y, r); o.arcTo(x, y, x + w, y, r); o.closePath(); }
 function resize(){
   DPR = Math.min(2, window.devicePixelRatio || 1);
@@ -854,7 +956,7 @@ function buildWaves(){
         x ? o.lineTo(x, mid - v * amp) : o.moveTo(x, mid - v * amp);
       }
       o.stroke();
-      if (spp < .2) { o.fillStyle = '#fff'; for (let k = Math.ceil(s0); k < s0 + w * spp; k++) { o.beginPath(); o.arc((k - s0) / spp, mid - d[k] * amp, 2 * DPR, 0, 7); o.fill(); } }
+      if (spp < .2) { o.fillStyle = PALX.txt; for (let k = Math.ceil(s0); k < s0 + w * spp; k++) { o.beginPath(); o.arc((k - s0) / spp, mid - d[k] * amp, 2 * DPR, 0, 7); o.fill(); } }
     }
     return oc;
   });
@@ -866,8 +968,8 @@ function draw(){
   cx.setTransform(DPR, 0, 0, DPR, 0, 0);
   cx.fillStyle = PALX.wave; cx.fillRect(0, 0, W, H);
   // beat-grid style columns like the 303 sequencer
-  for (let i = 0; i < 16; i++) { if (i % 2) { cx.fillStyle = 'rgba(255,255,255,.018)'; cx.fillRect(i * W / 16, 0, W / 16, H); } }
-  cx.strokeStyle = 'rgba(255,255,255,.05)'; cx.lineWidth = 1;
+  for (let i = 0; i < 16; i++) { if (i % 2) { cx.fillStyle = `rgba(${INKT},.03)`; cx.fillRect(i * W / 16, 0, W / 16, H); } }
+  cx.strokeStyle = `rgba(${INKT},.07)`; cx.lineWidth = 1;
   for (let i = 4; i < 16; i += 4) { cx.beginPath(); cx.moveTo(i * W / 16, 0); cx.lineTo(i * W / 16, H); cx.stroke(); }
   const L = lanes();
   [0, 1].forEach(i => {
@@ -879,7 +981,7 @@ function draw(){
       cx.strokeStyle = hexA(PALX.teal, .55); cx.fillStyle = hexA(PALX.teal, .9);
       for (const s of slots[i].slices) { const x = X(s); if (x < 0 || x > W) continue; cx.beginPath(); cx.moveTo(x, y0); cx.lineTo(x, y0 + h); cx.stroke(); cx.fillRect(x - 2, y0, 4, 4); }
     }
-    if (i === 0 && L[1]) { cx.strokeStyle = 'rgba(255,255,255,.08)'; cx.beginPath(); cx.moveTo(0, y0 + h); cx.lineTo(W, y0 + h); cx.stroke(); }
+    if (i === 0 && L[1]) { cx.strokeStyle = `rgba(${INKT},.10)`; cx.beginPath(); cx.moveTo(0, y0 + h); cx.lineTo(W, y0 + h); cx.stroke(); }
   });
   // spray region + playhead
   const lmNow = ctx ? lfoMods(ctx.currentTime) : {pos:0, spray:0};
@@ -890,14 +992,14 @@ function draw(){
     g.addColorStop(0, hexA(PALX.mint, 0)); g.addColorStop(.5, hexA(PALX.mint, .10)); g.addColorStop(1, hexA(PALX.mint, 0));
     cx.fillStyle = g; cx.fillRect(ph - sw, 0, sw * 2, H);
   }
-  cx.shadowColor = PALX.mint; cx.shadowBlur = 14;
+  cx.shadowColor = hexA(PALX.mint, .35); cx.shadowBlur = 5;
   cx.strokeStyle = PALX.mint; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(ph, 30); cx.lineTo(ph, H - 30); cx.stroke();
   cx.shadowBlur = 0;
   cx.fillStyle = PALX.mint; rrect(cx, ph - 7, H / 2 - 4, 14, 8, 3); cx.fill();
   if (P.mode === 'walk') { cx.fillStyle = PALX.teal; for (const v of voices) if (!v.end) { cx.beginPath(); cx.arc(X(v.walk), 36, 3.5, 0, 7); cx.fill(); } }
   // particles
   const now = performance.now();
-  cx.globalCompositeOperation = 'lighter';
+  cx.globalCompositeOperation = 'source-over';
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i], age = now - p.t0;
     if (age > p.life) { particles.splice(i, 1); continue; }
@@ -908,11 +1010,11 @@ function draw(){
     const y = lane[0] + (.1 + .8 * p.y) * lane[1] - age * .006;
     const r = 1.2 + Math.min(4, p.sz * 10), col = SLOTCOL[p.si];
     cx.fillStyle = `rgba(${col},${a * .22})`; cx.beginPath(); cx.arc(x, y, r * 3.2, 0, 7); cx.fill();
-    cx.fillStyle = `rgba(255,255,255,${a * .95})`; cx.beginPath(); cx.arc(x, y, r * .7, 0, 7); cx.fill();
+    cx.fillStyle = `rgba(${col},${a * .95})`; cx.beginPath(); cx.arc(x, y, r * .75, 0, 7); cx.fill();
   }
   cx.globalCompositeOperation = 'source-over';
   if (V1 - V0 < .999) {
-    cx.fillStyle = 'rgba(255,255,255,.08)'; cx.fillRect(0, H - 3, W, 3);
+    cx.fillStyle = `rgba(${INKT},.08)`; cx.fillRect(0, H - 3, W, 3);
     cx.fillStyle = PALX.mint; cx.fillRect(V0 * W, H - 3, Math.max(3, (V1 - V0) * W), 3);
   }
   drawPads(); drawEnv(); meter(); updateMods();
@@ -972,13 +1074,13 @@ function drawEnv(){
   const c = $('#envCv'), o = c.getContext('2d'), g = envGeom();
   o.setTransform(DPR, 0, 0, DPR, 0, 0); o.clearRect(0, 0, c.width, c.height);
   const act = envDrag ? envDrag.what : envHover, OR = PALX.teal;
-  o.strokeStyle = 'rgba(255,255,255,.05)'; o.lineWidth = 1;
+  o.strokeStyle = `rgba(${INKT},.07)`; o.lineWidth = 1;
   for (let i = 1; i < 4; i++) { o.beginPath(); o.moveTo(g.pad, g.pad + g.h * i / 4); o.lineTo(g.pad + g.w, g.pad + g.h * i / 4); o.stroke(); }
   o.beginPath(); o.moveTo(g.pad, g.yB); o.lineTo(g.xA, g.yT); o.lineTo(g.xD, g.yS); o.lineTo(g.xS, g.yS); o.lineTo(g.xR, g.yB);
   const fg = o.createLinearGradient(0, g.yT, 0, g.yB); fg.addColorStop(0, hexA(PALX.teal, .25)); fg.addColorStop(1, hexA(PALX.teal, 0));
   o.fillStyle = fg; o.fill();
-  o.shadowColor = OR; o.shadowBlur = 10; o.strokeStyle = OR; o.lineWidth = 2; o.stroke(); o.shadowBlur = 0;
-  o.strokeStyle = act === 'sus' ? '#fff' : OR; o.lineWidth = act === 'sus' ? 5 : 4; o.lineCap = 'round';
+  o.strokeStyle = OR; o.lineWidth = 2; o.stroke();
+  o.strokeStyle = act === 'sus' ? PALX.txt : OR; o.lineWidth = act === 'sus' ? 5 : 4; o.lineCap = 'round';
   o.beginPath(); o.moveTo(g.xD, g.yS); o.lineTo(g.xS, g.yS); o.stroke(); o.lineCap = 'butt';
   [['atk', g.xA, g.yT], ['dec', g.xD, g.yS], ['rel', g.xR, g.yB]].forEach(([k, x, y]) => {
     const s = act === k ? 8 : 6;
@@ -1086,11 +1188,11 @@ function xyPad(parent, title, color, ax, ay, opt = {}){
 }
 function drawPad(p){
   const c = p.c, w = c.clientWidth, h = c.clientHeight; if (!w) return;
-  if (c.width !== Math.round(w * DPR)) { c.width = Math.round(w * DPR); c.height = Math.round(h * DPR); }
+  if (c.width !== Math.round(w * DPR) || c.height !== Math.round(h * DPR)) { c.width = Math.round(w * DPR); c.height = Math.round(h * DPR); }
   const o = c.getContext('2d'), I = padIns(); o.setTransform(DPR, 0, 0, DPR, 0, 0); o.clearRect(0, 0, w, h);
   const PX = n => I.l + n * (w - I.l - I.r), PY = n => h - I.b - n * (h - I.t - I.b);
   const x0 = PX(0), x1 = PX(1), y0 = PY(0), y1 = PY(1);
-  o.strokeStyle = 'rgba(255,255,255,.05)'; o.lineWidth = 1;
+  o.strokeStyle = `rgba(${INKT},.07)`; o.lineWidth = 1;
   rrect(o, x0, y1, x1 - x0, y0 - y1, 6); o.stroke();
   for (let i = 1; i < 4; i++) { o.beginPath(); o.moveTo(PX(i / 4), y1); o.lineTo(PX(i / 4), y0); o.moveTo(x0, PY(i / 4)); o.lineTo(x1, PY(i / 4)); o.stroke(); }
   if (p.bg) p.bg(o, w, h, PX, PY);
@@ -1105,16 +1207,19 @@ function drawPad(p){
     (p.mx ? p.mx.per : []).forEach(([i, v]) => (per[i] = per[i] || {}).x = v);
     (p.my ? p.my.per : []).forEach(([i, v]) => (per[i] = per[i] || {}).y = v);
     const gx = PX(p.mx ? p.ax.toN(p.mx.v) : nx), gy = PY(p.my ? p.ay.toN(p.my.v) : ny);
-    o.strokeStyle = 'rgba(255,255,255,.4)'; o.setLineDash([3, 3]); o.beginPath(); o.moveTo(x, y); o.lineTo(gx, gy); o.stroke(); o.setLineDash([]);
-    rrect(o, gx - 8, gy - 8, 16, 16, 5); o.strokeStyle = 'rgba(255,255,255,.55)'; o.lineWidth = 1.5; o.stroke();
+    o.strokeStyle = `rgba(${INKT},.4)`; o.setLineDash([3, 3]); o.beginPath(); o.moveTo(x, y); o.lineTo(gx, gy); o.stroke(); o.setLineDash([]);
+    rrect(o, gx - 8, gy - 8, 16, 16, 5); o.strokeStyle = `rgba(${INKT},.5)`; o.lineWidth = 1.5; o.stroke();
     for (const i in per) {
       const q = per[i], qx = PX(q.x !== undefined ? p.ax.toN(q.x) : nx), qy = PY(q.y !== undefined ? p.ay.toN(q.y) : ny);
       o.fillStyle = LCOL[i]; o.beginPath(); o.arc(qx, qy, 4, 0, 7); o.fill(); o.strokeStyle = PALX.bg; o.lineWidth = 1.5; o.stroke();
     }
   }
-  o.shadowColor = p.color; o.shadowBlur = 14;
-  const hs = I.hs; rrect(o, x - hs, y - hs, hs * 2, hs * 2, hs * .6); o.fillStyle = PALX.cap; o.fill(); o.strokeStyle = p.color; o.lineWidth = 2.2; o.stroke();
-  o.shadowBlur = 0; o.beginPath(); o.moveTo(x - hs * .45, y); o.lineTo(x + hs * .45, y); o.stroke();
+  const hs = I.hs;                                                 // raised neumorphic handle
+  o.shadowColor = 'rgba(110,118,140,.45)'; o.shadowBlur = 6; o.shadowOffsetX = 2.5; o.shadowOffsetY = 2.5;
+  rrect(o, x - hs, y - hs, hs * 2, hs * 2, hs * .6); o.fillStyle = PALX.cap; o.fill();
+  o.shadowColor = 'rgba(255,255,255,.9)'; o.shadowOffsetX = -2; o.shadowOffsetY = -2; o.fill();
+  o.shadowBlur = 0; o.shadowOffsetX = 0; o.shadowOffsetY = 0;
+  o.strokeStyle = p.color; o.lineWidth = 2; o.stroke(); o.beginPath(); o.moveTo(x - hs * .45, y); o.lineTo(x + hs * .45, y); o.stroke();
   p.dirty = false;
 }
 function drawPads(){ for (const p of pads) if ((p.dirty || p.mx || p.my || p.trail.length || p.bg) && p.visible()) drawPad(p); }
@@ -1312,7 +1417,7 @@ function buildLfo(i){
       for (let x = PX(0); x <= PX(1); x += 2) { const v = lfoVal(i, (x - PX(0)) / (PX(1) - PX(0)) * span) * dep; x === PX(0) ? o.moveTo(x, mid - v * amp) : o.lineTo(x, mid - v * amp); }
       o.stroke();
       const t = (ctx ? ctx.currentTime : performance.now() / 1000) % span, xx = PX(t / span), yy = mid - lfoVal(i, t) * dep * amp;
-      o.fillStyle = '#fff'; o.beginPath(); o.arc(xx, yy, 3, 0, 7); o.fill();
+      o.fillStyle = PALX.txt; o.beginPath(); o.arc(xx, yy, 3, 0, 7); o.fill();
     }});
   K['l' + i + 'shape'] = {render: () => renderShapes(i)};
   renderShapes(i);
